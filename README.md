@@ -1,229 +1,43 @@
-# CoolCode browser tool template
+# [Disaster Diary](https://coolcode.ca/disasterdiary/)
 
-A starting point for independent tools at `coolcode.ca/<repo>/`: a working local-text
-example, responsive UI, Python standard-library build, Node tests, PR checks and Pages
-publication. No npm install is needed.
-
-## Using the example
+Explore Canadian natural disaster records from 1900 through 2022 by place, event type and decade. See recorded impacts, open the government account, save a CSV of matched entries and share a link to one event. By Jeffrey Dyer.
 
 <!-- coolcode:guide -->
-The page opens with four city names and three cleaned lines. Edit the repeated Halifax entry to see the result change, or replace the example with your own list.
+Try Fiona for a dated account of the storm, then open the Charlottetown tide gauge at its peak or check temperatures at Halifax airport. Select Manitoba and Flood, then choose the 1990s bar to find the Red River flood.
 <!-- /coolcode:guide -->
 
-For a real tool, replace this paragraph with one or two plain-text sentences
-about an example, a limit or how to interpret the results. Keep the source,
-coverage, refresh behaviour and a worked example in this README as appropriate.
-When updating a tool, revise any details its behaviour has changed and keep the
-homepage's shorter data-source sentence in `tool.json` accurate.
-The hub imports the marked note into the catalogue README.
+The browser reads the bundled edition. Searches and CSV exports stay on the device. A copied link contains only a database ID, for example [Fiona](https://coolcode.ca/disasterdiary/#event=1587). Selecting a related tool passes the linked event information. Shared CoolCode navigation and page metrics load on the deployed page. No credentials or paid APIs are required.
 
-## One-time template setup
+## What is counted
 
-Enable **Settings → General → Template repository** here. This repository does not
-need Pages enabled: its workflow builds/tests but intentionally skips deployment.
-New copies also skip deployment until `scripts/init.py` sets the tool ID to match
-their repository name. This lets you create the repo before configuring Pages.
+[Public Safety Canada’s Canadian Disaster Database](https://open.canada.ca/data/en/dataset/1c3d15f9-9cfa-4010-8462-0d67e493d9b9) selects significant events. This historical edition uses the English workbook CDD_Extract_2022_EN, published February 10, 2026 and downloaded December 17, 2026. The [status file](web/data-status.json) records publication, retrieval, coverage and digests separately. The first and last dates refer to recorded starts.
 
-## Start a new tool
+- 1,490 worksheet rows below the heading include one blank continuation merged across all 25 columns with the row above. This yields 1,489 distinct EVENT_ID values. We exclude 392 Technology incidents, 44 Conflict incidents and five Natural events labelled only IN in the province field. The remaining 1,048 Natural records cover 19 types including biological events.
+- One database entry counts once, including entries that name several provinces. Two IDs may cover parts of the same event. Sorting uses recorded start date and ID. Province filters use the official codes in the worksheet, even where a place label differs. Search includes place text, province names and codes, start dates, IDs, type names and selected notes. It does not search the original full narratives.
+- Dates may be approximate, including January 1 for year-only accounts. Record 1384 has a 1941 start and a 1914 end. The end stays blank. Record 1550 keeps the workbook’s June 20 start with a note about the June 30 date in the account.
+- The importer copies DEAD, INJURED (including infections), EVACUATED and TOTAL_COST. Dashes and empty CSV fields indicate missing values. Zero means the source recorded zero. Some figures are estimates and categories can overlap. Costs use historical CAD without adjustment or component sums. Payments and losses may take years to settle and reporting varies by jurisdiction and period. Avoid comparisons of severity, frequency or trends based on this archive alone.
+- Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). We extract factual fields and write selected notes independently. The full accounts stay with Public Safety Canada. Their current pages can differ from the pinned workbook.
 
-1. Select **Use this template → Create a new repository**, choose owner `jsdyer`,
-   a unique lowercase name such as `my-tool`, and public visibility.
-2. Clone the new repository. Use Python 3.12+ and Node 24+.
-3. Set the identity, using a slug that matches the repository name:
+## Related measurements
 
-```sh
-python3 scripts/init.py my-tool --title "My Tool" --description "Describe what this tool does." --theme clay
-```
+The edition has 32 event links to named Atlantic tracks in [Storm Tracks](https://coolcode.ca/stormtracks/). Each selection uses a reviewed NOAA IBTrACS identifier, name and event date. Two records also link to time-specific Canadian Hydrographic Service gauge readings in the [Fiona and Dorian archive](https://coolcode.ca/stormtracks/events/). The displayed peak is the largest observed water level minus predicted tide at the stated station in its 48-hour window. It does not measure flood depth. Gauge times are UTC.
 
-Choose a starting palette that suits the subject and varies the look of neighbouring tools.
-`clay` uses warm terracotta, `orchid` uses lavender, `cobalt` pairs blue with gold,
-and `lagoon` pairs deep teal with coral. Clay, orchid and the original `forest` adapt to
-dark mode. Cobalt and lagoon stay dark. Omitting `--theme` preserves the current choice.
-You can also edit `data-theme` directly on the HTML element. Replace the example layout
-and customize the palette in `web/style.css`. Check populated results, labels, focus and
-print output. Give each chart a text equivalent and distinguish series beyond colour.
+[Weather Archive](https://coolcode.ca/weatherarchive/) opens Environment and Climate Change Canada daily temperature records for Halifax airport station 8202250 or 8202251 over selected storm dates. These are local observations for one site. [Warning Replay](https://coolcode.ca/warningreplay/) starts Canadian coverage in November 2026, so there is no overlapping warning history. See [Environment Canada](https://weather.gc.ca/) for current warnings.
 
-Review the category, tags and icon in `tool.json`. `access: "browser"` tells the main
-catalogue that the tool works immediately without installation. `--owner` supports a different
-GitHub owner, but only projects owned by `jsdyer` inherit the CoolCode domain.
+## Expand or customize
 
-4. Replace the example in `web/` and its tests. Open the real tool at a phone width. Can a
-   first-time visitor tell what is shown and try the main action? On a map, put the
-   selected place, meaning of the markers and observation date beside the map. On a
-   calculator, a labelled editable example can show the inputs and their result together.
-   If the tool needs the visitor’s own file or a live lookup, identify the input and what
-   they will get before asking for it. Update the privacy explanation, source attribution
-   and README for the finished tool. Keep the commitments link near the introduction on
-   the main page and each common-use page. Publish source and date details beside
-   data-backed results. Label external lookups and explain which inputs they send.
-5. Test and preview:
+1. Edit [web/config.json](web/config.json). Add an entry to `notes` keyed by EVENT_ID with the exact ISO `date` from the record’s start and a short `title`. Optional `summary` and `timeline` fields carry independently written notes. Add the numeric ID to `featured` to make it a shortcut. The first featured ID opens by default. Adjust `pageSize` between 1 and 100. The filters and counts always use the full dataset.
+2. To reproduce this edition, run `python3 scripts/import_cdd.py` or `python3 scripts/import_cdd.py --input /path/to/original.xlsx`. The importer verifies the reviewed workbook digest before parsing. It checks column coordinates, headings, merged cells, uniqueness, exclusions, dates, impact values, totals by decade and type, and output digest before installing. The static build and tests work without downloading the workbook.
+3. To verify links, run `python3 scripts/check_connections.py` or add `--directory /path/to/stormtracks/data` for local tracks.json and harbours.json. It checks the storm identity, date window and selected station peak, pairing count and time. If a match changes, check the original publications before revising the note.
+4. To add a future edition, preserve the prior data, config and lock at a tagged commit before changing the source. Review the publisher’s release, licence and coverage. Compare old and new files by EVENT_ID, inspecting missing IDs, altered dates, changed impacts, duplicates and changed province sets. Update [scripts/edition.json](scripts/edition.json) with the reviewed workbook identity, expected counts and any documented exceptions. Review the transformed rows independently before recording their output digest. Recheck all linked events, coverage text, metadata, tests and hub entry. This is a fixed reference edition with no scheduled collector.
+5. Run the checks below with Python 3.12 and Node.js 24. Open the local preview at http://localhost:8000/ in a browser. Once reviewed, commit the source, checks and generated web data to main. GitHub Actions checks, builds and deploys the Pages artifact. Verify the live links, catalogue, search and source note. Keep dist/ and the original workbook out of version control.
 
 ```sh
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
-```
-
-Open `http://localhost:8000/`. The example trims lines, skips blanks and removes exact
-duplicates, preserving first-seen order and capitalization. It processes the text in tab memory. Update that explanation if your app behaves differently.
-
-CI also tests the browser flow and mobile layout at a project subpath. Replace the
-sample assertions in `tests/browser_smoke.py` when implementing your own UI. To run
-that check locally (optional for ordinary preview):
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
 python3 -m pip install -r tests/browser-requirements.txt
-python3 -m playwright install --with-deps chromium
+python3 -m playwright install chromium
 python3 tests/browser_smoke.py
-```
-
-Playwright is a test-only dependency; the app and its static build do not use it.
-
-## Expand or customize
-
-Every implemented tool should replace this section with its actual configuration
-path and a working example. A small `config.json` can hold default entities,
-query presets, source choices and request limits. Those defaults should be useful
-starting points, while visitors can enter other valid inputs whenever the source
-supports them. Keep provider limits explicit and separate from the starter list.
-
-Derive counts, filters and item validation from the current data. Do not require
-exactly the initial number of items. Add a test that expands the configuration,
-and keep historical captures readable when their coverage differs from today's
-watchlist. Display the selected capture date accurately.
-
-Document which changes need only a normal code push and which also need a data
-refresh. Include the refresh command or exact GitHub workflow and input, followed
-by the publication step. A successful code build need not mean a new collection
-has been fetched. The starter itself has no external collection or refresh.
-
-## Navigation on public pages
-
-Every public page that can be opened directly should show the current tool
-home link and the CoolCode search box. This includes results, records, maps,
-guides and source notes. Keep ordinary HTML links usable without JavaScript.
-
-Run all page generators before `finish_navigation(stage)`. For initialized
-CoolCode projects this adds the finder alone where neither shared bundle
-already supplies it. It leaves visit counting unchanged. Redirects and HTML
-fragments are skipped. Mark isolated inputs, embed-only documents and
-standalone exports with `data-no-coolcode-layout` on the body and leave out
-shared scripts there. Shared navigation hides in frames and print. Verify
-one nested URL on the published site, including keyboard use and mobile width.
-
-## Publish and register
-
-When the actual tool is ready, in the **new tool repository** set **Settings → Pages → Build and deployment →
-Source → GitHub Actions**. Push to `main`, or manually run **Browser tool · Check and
-publish** after enabling Pages. If the initial deployment ran before Pages was enabled,
-enable it and rerun. PRs only check/build and provide a downloadable preview artifact.
-
-Keep `{{VISIT_COUNTER}}` in the page head and `{{ISSUE_LINK}}` in the footer when replacing the starter UI. The build enables these for initialized CoolCode repositories. The shared counter records aggregate opens on coolcode.ca by public tool ID. Toolbox inputs and URL parameters are excluded. The issue link opens a reporting form with the tool already selected.
-
-Keep app-owned asset paths and module imports relative. Check `https://coolcode.ca/my-tool/`.
-Do not add a CNAME or set `coolcode.ca` as this project's custom domain; the account
-site supplies it. Only successful `main` builds deploy.
-
-After verifying the app, copy the reviewed object from `tool.json` into `data/tools.json`
-in [the main site](https://github.com/jsdyer/jsdyer.github.io). Each tool still builds
-independently. The hub generates the visitor Worker ID list, watchdog targets and sitemap; deploy and verify the affected services before considering the release complete. Update the hub record when listing metadata changes; the hub is the
-authority for discovery. Every change must follow the [mandatory lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). App-only changes may leave integrations unchanged, but this must be checked; documentation, source fields, schedules and registration changes also require the hub update.
-
-The main site separates **Use in your browser** from **Install yourself**. An app
-that asks for a file is still a browser tool. Standalone Linux packages should start
-in their own repositories with their own build/release workflow, rather than copying
-this browser-only scaffold. Their hub record uses `access: "install"`, links to an
-installation guide, and includes `requirements`.
-
-## Files
-
-| Path | Purpose |
-| --- | --- |
-| `tool.json` | Page metadata and a ready-to-copy catalogue record |
-| `web/` | HTML, responsive CSS, DOM interactions and separate model logic |
-| `scripts/build.py` | Escape metadata and build `web/` into `dist/` |
-| `scripts/init.py` | Set a new project's identity |
-| `scripts/add_schedule_guard.py` | Add an opt-in guard for explicitly selected scheduled collectors |
-| `tests/` | Application and builder tests |
-| `.github/workflows/pages.yml` | Check PRs and publish successful main builds |
-| `AGENTS.md` | Instructions for future coding work |
-
-Namespace optional storage as `coolcode:<tool-id>:<key>`; CoolCode paths share a
-browser origin. Don't save pasted text/uploads by default. Document external APIs
-and send only the information needed for the selected action. Never embed secrets.
-
-Scheduled refresh is opt-in. Validate source data before deploying, display its date,
-and preserve the last good deployment on failure. Public-repository schedules can
-stop after 60 days without repository activity.
-
-When adding a collector with `on.schedule`, also keep `workflow_dispatch` available
-for the independent Linux server scheduler. Generate a separate schedule guard,
-listing every scheduled collector in the repository:
-
-```sh
-python3 scripts/add_schedule_guard.py --repository jsdyer/my-tool .github/workflows/pages.yml
-```
-
-Replace the repository and workflow paths with the real values. Review the generated
-allowlist, commit `.github/workflows/schedule-guard.yml`, and verify its first push
-run. Re-run the command with the complete list when adding, renaming or removing a
-collector. The guard runs weekly, independently of collector failures, and calls
-GitHub's enable-workflow API for those paths and itself. It restores workflows
-disabled for inactivity and preserves manually disabled workflows. It does not
-fetch data, create dummy commits or change source/check timestamps.
-
-This is an interim mitigation: GitHub does not document active-workflow renewal as
-a permanent exemption, and scheduled runs can be delayed or dropped. Register the
-collector and its freshness expectations in the independent server scheduler too.
-Document its real data check, collection and publication steps in the tool README.
-The starter has no scheduled collector and therefore ships no recurring guard job.
-
-Templates don't propagate future edits automatically. Adopt fixes explicitly and
-consider a versioned reusable workflow once several tools confirm the shared process.
-Choose and add the intended software license before distributing a new project.
-
-## Search metadata
-
-Initialize the page title with a concise task phrase, while keeping the creative
-app name in `--title`:
-
-```sh
-python3 scripts/init.py line-cleaner --title "Line Cleaner" --description "Trim lines and remove exact duplicates in your browser." --search-title "Trim Lines & Remove Duplicates"
-```
-
-The build adds static `WebApplication` JSON-LD, a free CAD offer and social metadata.
-For initialized jsdyer tools it also adds the canonical CoolCode URL. Forks and the
-uninitialized template do not claim a CoolCode canonical. Review the application
-category in `scripts/build.py` when adapting the tool; the starter is a utility.
-Do not invent ratings or reviews. Search markup does not guarantee a rich result.
-
-For a saved public dataset, pass Dataset objects to `add_search_metadata` from the
-app builder, with actual source attribution, licence, coverage and download URLs.
-Derive counts and dates from the same snapshot used by the app and show those details
-on the page. Keep source edition, retrieval and page-build time distinct. Omit an
-unknown source modification date instead of setting it to the current build time.
-Read the hub's `docs/search-discovery.md` for the release checklist.
-
-## Publish a preconfigured common-use page
-
-Choose a task that works on arrival. Give it its own HTML title, heading, short description, and a starting result a visitor can change. The starter can build reviewed pages from a repository-level `common-pages/` directory. The optional example under `examples/` cleans a duplicate city list and shows the original and cleaned values in its first HTML response.
-
-To preview the example with the starter application:
-
-```sh
-cp -r examples/common-pages common-pages
-python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
-
-Open `http://localhost:8000/remove-duplicate-cities/` and edit the list. New tools can use their own calculator, filters and source data in place of this example. For each published page:
-
-1. Add its directory slug, task title and description to `common-pages/manifest.json` and its HTML to `common-pages/<slug>.html`. The builder accepts one lowercase slug per page.
-2. Reference shared assets through `{{ASSET_PREFIX}}` in that HTML, retain the root tool ID and reporting placeholders, and use relative links within the tool. The builder generates that page's canonical and social metadata. The primary landing page keeps its existing search title. The root page's `<!-- common-use-links -->` marker renders links to the configured pages.
-3. Test the working preset from its actual directory. Check its static result, editable inputs, canonical, assets and stats ID. A tool that generates its own pages can perform these same checks in its custom builder.
-4. Add a matching entry to the existing tool's hub record in `data/tools.json`, for example `"use_cases": [{"title": "Remove duplicate cities from a list", "path": "remove-duplicate-cities/"}]`. Push the working app, verify the public URL, then publish its catalogue and sitemap entry.
-
-The default build publishes only the main tool. Publishing an example requires explicitly copying or authoring its definitions. Keep personal inputs and transient combinations out of common-use URLs.

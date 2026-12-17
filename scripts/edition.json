@@ -1,0 +1,87 @@
+{
+  "name": "CDD_Extract_2022_EN",
+  "download": "https://open.canada.ca/data/dataset/1c3d15f9-9cfa-4010-8462-0d67e493d9b9/resource/c701e05e-4554-4c96-b7c9-0ec4a845fe91/download/cdd-extract-1.xlsx",
+  "published": "2026-02-10",
+  "retrieved": "2026-12-17",
+  "sha256": "1321a40003599b690e8970d422177582c67db1323dbf4cc6d5e02cbcc0eb0f2a",
+  "headers": [
+    "EVENT_ID",
+    "EVENT_CATEGORY_NAME",
+    "EVENT_GROUP_NAME",
+    "EVENT_SUBGROUP_NAME",
+    "EVENT_TYPE",
+    "EVENT_TYPE_DESCRIPTION",
+    "MAGNITUDE",
+    "EVENT_START_DATE",
+    "EVENT_END_DATE",
+    "INJURED",
+    "DEAD",
+    "EVACUATED",
+    "PLACE",
+    "COMMENT",
+    "TOTAL_COST",
+    "OGD_COSTS",
+    "MUNICIPAL_COSTS",
+    "FED_DFAA_PAYMENTS",
+    "PROV_DFAA_PAYMENTS",
+    "PROV_DEPT_PAYMENTS",
+    "INSURANCE_PAYMENTS",
+    "NGO_PAYMENTS",
+    "UTILITY_PEOPLE_AFFECTED",
+    "GEOG_OBJ",
+    "PROVINCES_AFFECTED / PROVINCES AFFECTÉES"
+  ],
+  "sourceRows": 1490,
+  "continuations": [
+    1038
+  ],
+  "excluded": {
+    "Conflict": 44,
+    "Technology": 392,
+    "internationalOnly": 5
+  },
+  "count": 1048,
+  "startsByDecade": {
+    "1900": 22,
+    "1910": 31,
+    "1920": 37,
+    "1930": 39,
+    "1940": 37,
+    "1950": 42,
+    "1960": 62,
+    "1970": 102,
+    "1980": 122,
+    "1990": 162,
+    "2000": 188,
+    "2010": 169,
+    "2020": 35
+  },
+  "types": {
+    "AV": 17,
+    "CE": 13,
+    "DR": 47,
+    "EP": 52,
+    "EQ": 9,
+    "FL": 344,
+    "GS": 5,
+    "HE": 11,
+    "HU": 41,
+    "IN": 3,
+    "LS": 40,
+    "PA": 1,
+    "SO": 35,
+    "SS": 10,
+    "ST": 147,
+    "SW": 93,
+    "TO": 53,
+    "TS": 4,
+    "WF": 123
+  },
+  "endErrors": {
+    "1384": [
+      "1941-06-01",
+      "1914-11-15"
+    ]
+  },
+  "outputHash": "efa00a87781cd19f5e20d9b747f22c3863c8762c264e895c0f7776ba04e49247"
+}

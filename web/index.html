@@ -1,40 +1,92 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <meta name="theme-color" content="#08353d">
+  <title>Canadian Disaster History by Place and Year · CoolCode</title>
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+  <link rel="icon" href="{{ASSET_PREFIX}}mark.svg" type="image/svg+xml">
+  <script type="module" src="{{ASSET_PREFIX}}app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  <a class="skip" href="#archive">Skip to archive</a>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">About the records ↓</a></header>
+  <main>
+    <div class="mast">
+      <h1>{{TITLE}}</h1>
+      <p>{{DESCRIPTION}}</p>
+      {{COMMITMENTS}}
+    </div>
+    <noscript>Enable JavaScript to explore the diary or open the workbook under Sources below.</noscript>
+    <p role="status" id="loading">Opening the archive…</p>
+    <div id="archive" hidden>
+      <section class="controls" aria-label="Find an event">
+        <div class="filters">
+          <label>Search the archive<input type="search" id="query" maxlength="120" placeholder="Try Halifax, Fiona or 1998"></label>
+          <label>Province or territory<select id="region"><option value="">All of Canada</option></select></label>
+          <label>Event type<select id="type"><option value="">All types</option></select></label>
+          <button type="button" id="clear">Reset</button>
+        </div>
+        <div class="row"><h2>Records by start decade</h2><button type="button" id="all" aria-pressed="true">All years</button></div>
+        <div id="bars" aria-label="Filter by decade" role="group"></div>
+        <p class="hint">Choose a bar to narrow the list. Reporting changes over time. The last bar covers 2020–22 only.</p>
+      </section>
+      <nav class="picks" aria-label="Featured events"><b>Explore</b><div id="picks"></div></nav>
+      <div class="row totals">
+        <h2 id="count" role="status"></h2>
+        <button id="download" type="button">Save results ↓ CSV</button>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
+      <p id="notice" role="status" hidden></p>
+      <p id="empty" hidden>No matching records. Try a broader area, a different decade or <button id="reset" type="button">clear the filters</button>.</p>
+      <div class="workspace" id="workspace">
+        <section class="list" aria-label="Matching events" id="results" tabindex="-1">
+          <div class="row"><h3>Event index</h3><label class="order">Sort<select id="sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label></div>
+          <div id="matches"></div>
+          <div class="pager">
+            <button id="prev" type="button">← Back</button>
+            <small id="page"></small>
+            <button id="next" type="button">Next →</button>
+          </div>
+        </section>
+        <article id="entry" aria-labelledby="name" tabindex="-1">
+          <div class="row"><span id="stamp"></span><a class="jump" href="#results">Browse results ↓</a></div>
+          <h2 id="name"></h2>
+          <p id="place"></p>
+          <div id="story"></div>
+          <dl id="figures"></dl>
+          <p id="basis"></p>
+          <div id="journey"></div>
+          <div id="related"></div>
+          <div class="row actions"><a id="reference">Read the full account</a><button id="copy" type="button">Copy event link</button></div>
+          <p id="copied" role="status"></p>
+          <input id="link" readonly aria-label="Event link" hidden>
+        </article>
+      </div>
+    </div>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <section id="sources">
+      <h2>Sources &amp; limits</h2>
+      <p><a href="https://open.canada.ca/data/en/dataset/1c3d15f9-9cfa-4010-8462-0d67e493d9b9">Public Safety Canada · Canadian Disaster Database</a> · 2022 edition · <a id="book" href="https://open.canada.ca/data/en/dataset/1c3d15f9-9cfa-4010-8462-0d67e493d9b9">Download source</a></p>
+      <p id="coverage"></p>
+      <details><summary>Which events are included?</summary>
+        <p>The database selects significant events. A record may qualify because of deaths, displacement, damage, a call for outside help or historical importance. This diary keeps the Natural group, including biological events, with at least one Canadian province or territory listed.</p>
+        <p>Each entry represents one database ID. Two entries can describe the same storm. Province filters follow the source codes, which can differ from the place names. Search covers place labels, years, types, province names, IDs and selected event names and notes. An absent result cannot rule out a local event.</p>
+        <p>Start and end dates follow the workbook and may be approximate. January 1 can stand in for a known year. The diary withholds the reversed end date on event 1384. An event crossing decades appears under its start year.</p>
+      </details>
+      <details><summary>How should I read the numbers?</summary>
+        <p>Impacts cover the whole record, even when filtering by province. Categories can overlap. A dash means the field is missing. A zero is the source value and cannot confirm that nobody was affected. Recorded costs are historical Canadian dollars, with no inflation adjustment. Costs can take years to settle and methods vary, so avoid comparing losses across events.</p>
+        <p>Full accounts open on Public Safety Canada’s site and may reflect later revisions. To check this edition, find the event number in the workbook’s EVENT_ID column. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. CoolCode selected fields and wrote the event notes independently.</p>
+      </details>
+      <details><summary>Weather, tides &amp; warnings</summary>
+        <p>Selected Atlantic events link to NOAA tracks and Canadian Hydrographic Service water levels in <a href="https://coolcode.ca/stormtracks/">Storm Tracks</a>. Weather Archive requests Environment and Climate Change Canada observations for a single station. Coverage varies and gaps remain.</p>
+        <p><a href="https://coolcode.ca/warningreplay/">Warning Replay</a> begins in November 2026 for Canada, after this edition ends. This archive provides historical context only. For current weather warnings use <a href="https://weather.gc.ca/">Environment Canada</a>.</p>
+      </details>
+      <p>Searches and downloads of results stay in this tab. Copied links include only the event ID. Following a related link opens that tool with the indicated storm, station or dates.</p>
+    </section>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a> {{ISSUE_LINK}}</footer>
 </body>
 </html>

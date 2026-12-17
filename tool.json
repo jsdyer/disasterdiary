@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "disasterdiary",
+  "title": "Disaster Diary",
+  "description": "Explore Canadian disaster records from 1900 to 2022. Find floods, fires and storms by place, decade and event type.",
+  "category": "places",
+  "tags": [
+    "Canada",
+    "floods",
+    "wildfires",
+    "hurricanes",
+    "earthquakes",
+    "weather",
+    "Public Safety Canada"
+  ],
+  "icon": "map-pin",
+  "url": "/disasterdiary/",
+  "source": "https://github.com/jsdyer/disasterdiary",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Public Safety Canada’s Canadian Disaster Database, 2022 extract. Historical events only."
   }
 }

@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from navigation import finish_navigation
+from import_cdd import LICENSE, SOURCE, verify
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,7 +94,11 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, category="EducationalApplication", datasets=[{
+        "@type": "Dataset", "@id": SOURCE, "url": SOURCE, "name": "Canadian Disaster Database",
+        "license": LICENSE, "version": "CDD_Extract_2022_EN", "temporalCoverage": "1900/2022",
+        "creator": {"@type": "Organization", "name": "Public Safety Canada"},
+    }])
 
 
 def build(root=ROOT):
@@ -104,6 +109,7 @@ def build(root=ROOT):
     web = root / "web"
     if web.is_symlink() or any(p.is_symlink() for p in web.rglob("*")):
         raise ValueError("web/ must not contain symlinks")
+    verify(web)
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)

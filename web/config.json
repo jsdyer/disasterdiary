@@ -1,0 +1,265 @@
+{
+  "featured": [
+    1587,
+    1135,
+    277,
+    1555,
+    266,
+    376
+  ],
+  "notes": {
+    "109": {
+      "date": "1989-09-10",
+      "storm": "1989243N12339",
+      "title": "Gabrielle"
+    },
+    "154": {
+      "date": "1991-08-19",
+      "storm": "1991228N26286",
+      "title": "Bob"
+    },
+    "238": {
+      "date": "1995-09-11",
+      "storm": "1995241N11333",
+      "title": "Luis"
+    },
+    "266": {
+      "date": "1997-04-22",
+      "summary": "Manitoba declared a state of emergency on April 22. More than 7,000 military personnel helped protect communities and relocate evacuees.",
+      "title": "Red River flood"
+    },
+    "277": {
+      "date": "1998-01-04",
+      "summary": "Freezing rain brought widespread power failures from eastern Ontario through southern Quebec and into New Brunswick. Over 200 Quebec communities declared a disaster.",
+      "title": "The ice storm of 1998"
+    },
+    "342": {
+      "date": "2001-09-19",
+      "storm": "2001255N26276",
+      "title": "Gabrielle"
+    },
+    "376": {
+      "date": "2003-09-29",
+      "station": "8202250",
+      "storm": "2003268N28298",
+      "summary": "High winds and water damaged docks and boardwalks around Halifax Harbour. The storm also affected Charlottetown.",
+      "title": "Hurricane Juan"
+    },
+    "378": {
+      "date": "2004-02-18",
+      "summary": "A blizzard hit Nova Scotia less than five months after Hurricane Juan.",
+      "title": "White Juan"
+    },
+    "385": {
+      "date": "2004-08-13",
+      "storm": "2004217N13306",
+      "title": "Bonnie"
+    },
+    "477": {
+      "date": "2008-09-07",
+      "storm": "2008241N19303",
+      "title": "Hanna"
+    },
+    "536": {
+      "date": "2009-08-23",
+      "storm": "2009227N12328",
+      "title": "Bill"
+    },
+    "538": {
+      "date": "2007-08-01",
+      "storm": "2007212N36294",
+      "title": "Chantal"
+    },
+    "539": {
+      "date": "2007-11-04",
+      "storm": "2007297N18300",
+      "title": "Noel"
+    },
+    "541": {
+      "date": "2008-09-28",
+      "storm": "2008269N21290",
+      "title": "Kyle"
+    },
+    "555": {
+      "date": "2010-09-21",
+      "storm": "2010251N14337",
+      "title": "Hurricane Igor"
+    },
+    "691": {
+      "date": "1954-09-11",
+      "storm": "1954248N20295",
+      "title": "Edna"
+    },
+    "696": {
+      "date": "1954-10-14",
+      "storm": "1954278N12302",
+      "summary": "Heavy rain flooded Toronto’s Humber and Don river valleys. The database uses an estimate of people left homeless in its evacuation field for this event.",
+      "title": "Hurricane Hazel"
+    },
+    "736": {
+      "date": "1962-10-07",
+      "storm": "1962272N15311",
+      "title": "Daisy"
+    },
+    "742": {
+      "date": "1962-10-12",
+      "title": "Freda"
+    },
+    "747": {
+      "date": "1964-09-13",
+      "storm": "1964248N18324",
+      "title": "Ethel"
+    },
+    "784": {
+      "date": "1968-10-21",
+      "storm": "1968288N14280",
+      "title": "Gladys"
+    },
+    "813": {
+      "date": "1971-08-15",
+      "storm": "1971223N27280",
+      "title": "Beth"
+    },
+    "815": {
+      "date": "1971-08-27",
+      "storm": "1971233N12313",
+      "title": "Doria"
+    },
+    "849": {
+      "date": "1975-07-28",
+      "storm": "1975205N26292",
+      "title": "Blanche"
+    },
+    "866": {
+      "date": "1976-08-10",
+      "storm": "1976219N26287",
+      "title": "Belle"
+    },
+    "882": {
+      "date": "1978-09-05",
+      "storm": "1978242N26300",
+      "title": "Ella"
+    },
+    "902": {
+      "date": "1979-09-06",
+      "storm": "1979238N12324",
+      "title": "David"
+    },
+    "903": {
+      "date": "1979-09-13",
+      "storm": "1979241N11335",
+      "title": "Frederic"
+    },
+    "1019": {
+      "date": "2010-09-04",
+      "storm": "2010236N12341",
+      "title": "Earl"
+    },
+    "1022": {
+      "date": "2008-09-28",
+      "storm": "2008269N21290",
+      "title": "Kyle"
+    },
+    "1031": {
+      "date": "2011-08-28",
+      "storm": "2011233N15301",
+      "title": "Irene"
+    },
+    "1077": {
+      "date": "2014-07-05",
+      "storm": "2014180N32282",
+      "title": "Arthur"
+    },
+    "1135": {
+      "date": "2016-04-30",
+      "summary": "The fire crossed Highway 63 as residents were trying to leave. Evacuations spread through neighbourhoods in the Regional Municipality of Wood Buffalo.",
+      "timeline": [
+        [
+          "Apr 30",
+          "A wildfire was found north of Fort McMurray."
+        ],
+        [
+          "May 1",
+          "The regional municipality ordered residents of Centennial Park to leave."
+        ],
+        [
+          "May 3",
+          "The fire crossed Highway 63."
+        ]
+      ],
+      "title": "Fort McMurray wildfire"
+    },
+    "1193": {
+      "date": "1996-09-15",
+      "storm": "1996248N15319",
+      "title": "Hortense"
+    },
+    "1355": {
+      "date": "1900-09-11",
+      "title": "Galveston hurricane remnants"
+    },
+    "1384": {
+      "date": "1941-06-01",
+      "summary": "The source lists an end in 1914 for a 1941 outbreak. The end date is withheld.",
+      "title": "Western equine encephalitis"
+    },
+    "1434": {
+      "date": "2019-09-07",
+      "gauge": {
+        "at": "2019-09-07T20:30:00Z",
+        "pairs": 193,
+        "peak": 1.377,
+        "slug": "dorian-2019",
+        "station": "Bedford Institute, NS"
+      },
+      "station": "8202251",
+      "storm": "2019236N10314",
+      "summary": "Dorian came ashore between Sambro and Terence Bay in Nova Scotia. It crossed Prince Edward Island and the Gulf of St. Lawrence on its way to Newfoundland and Labrador.",
+      "title": "Post-tropical storm Dorian"
+    },
+    "1550": {
+      "date": "2021-06-20",
+      "summary": "The workbook lists a June 20 start. Its account dates the village fire to June 30, when flames reached Lytton within 40 minutes of discovery.",
+      "title": "Lytton wildfire"
+    },
+    "1555": {
+      "date": "2021-11-13",
+      "summary": "An atmospheric river brought rain to already saturated ground. Cut highways trapped drivers and flooding forced residents of Merritt to leave.",
+      "title": "Southern BC floods"
+    },
+    "1580": {
+      "date": "2021-09-10",
+      "storm": "2021244N12339",
+      "title": "Larry"
+    },
+    "1587": {
+      "date": "2022-09-23",
+      "gauge": {
+        "at": "2022-09-24T08:00:00Z",
+        "pairs": 193,
+        "peak": 1.573,
+        "slug": "fiona-2022",
+        "station": "Charlottetown, PEI"
+      },
+      "station": "8202251",
+      "storm": "2022257N16312",
+      "summary": "Coastal flooding destroyed over 100 buildings between Port aux Basques and Burgeo in Newfoundland. Across Atlantic Canada, more than half a million customers lost power.",
+      "timeline": [
+        [
+          "Sept 23",
+          "Fiona merged with a front and became a powerful post-tropical storm."
+        ],
+        [
+          "Sept 24",
+          "Fiona made landfall near Lower Whitehead, Nova Scotia, shortly after 3 a.m. local time. Its sustained winds reached 165 km/h."
+        ]
+      ],
+      "title": "Post-tropical storm Fiona"
+    },
+    "1588": {
+      "date": "2022-12-22",
+      "title": "December winter storm"
+    }
+  },
+  "pageSize": 8
+}

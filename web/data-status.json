@@ -1,0 +1,25 @@
+{
+  "name": "CDD_Extract_2022_EN",
+  "download": "https://open.canada.ca/data/dataset/1c3d15f9-9cfa-4010-8462-0d67e493d9b9/resource/c701e05e-4554-4c96-b7c9-0ec4a845fe91/download/cdd-extract-1.xlsx",
+  "published": "2026-02-10",
+  "retrieved": "2026-12-17",
+  "sha256": "1321a40003599b690e8970d422177582c67db1323dbf4cc6d5e02cbcc0eb0f2a",
+  "sourceRows": 1490,
+  "continuations": [
+    1038
+  ],
+  "excluded": {
+    "Conflict": 44,
+    "Technology": 392,
+    "internationalOnly": 5
+  },
+  "outputHash": "efa00a87781cd19f5e20d9b747f22c3863c8762c264e895c0f7776ba04e49247",
+  "source": "https://open.canada.ca/data/en/dataset/1c3d15f9-9cfa-4010-8462-0d67e493d9b9",
+  "license": "https://open.canada.ca/en/open-government-licence-canada",
+  "count": 1048,
+  "firstStart": "1900-09-11",
+  "lastStart": "2022-12-22",
+  "withheldEnds": [
+    1384
+  ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 170" fill="none">
+  <defs>
+    <linearGradient id="beam" x1="0" x2="1"><stop stop-color="#ffdc82" stop-opacity="0"/><stop offset="1" stop-color="#ffdc82" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6ec4b6"/><stop offset="1" stop-color="#175059"/></linearGradient>
+    <path id="fir" d="m0 0 5 16-2-1 5 13-4-2 6 13H-10l6-13-4 2 5-13-2 1z"/>
+    <clipPath id="sun"><circle cx="310" cy="85" r="64"/></clipPath>
+  </defs>
+  <g clip-path="url(#sun)">
+    <path d="M240 0h140v160H240z" fill="#ffbd70"/>
+    <path d="M230 69h170m-170 10h170m-170 10h170m-170 10h170" stroke="#ee855a" stroke-width="3"/>
+  </g>
+  <path d="M68 140l103-31 22 6 46-21 19 7 21-8 44 18 66-29 37 18 40-19 43 24v41z" fill="#227682"/>
+  <path d="M84 139l94-14 43 1 22-9 33-4 16 4 48-9 21 3 25-6 32 5 27-10 26 9v29z" fill="#135058"/>
+  <path d="M73 133h415v32H22z" fill="url(#sea)"/>
+  <path d="M173 55h77m-56-9h97m-79 18h52m-127 0h36m170-21h85m-58-7h49" stroke="#81cebf" stroke-width="4" stroke-linecap="round"/>
+  <path d="M114 142h68m35 0h30m19 3h91m-54 11h19m-126-3h43m132-15h19m-121-2h36" stroke="#d2fff2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M48 132h66l33 10 53 25H0zM334 170l42-22 19-26 32 4 21-13 26 5 30-14 36 6v60z" fill="#092f35"/>
+  <g fill="#092f35"><use href="#fir" x="132" y="107"/><use href="#fir" x="108" y="95"/><use href="#fir" x="488" y="75"/><use href="#fir" x="505" y="80"/><use href="#fir" x="523" y="69"/></g>
+  <path d="M206 38l216 31v7l-216 6z" fill="url(#beam)"/>
+  <path d="M413 76h18l7 52h-32z" fill="#fff1ce"/>
+  <path d="M411 94h22l2 14h-26zM411 65l11-9 11 9z" fill="#ec8456"/>
+  <path d="M415 66h14v12h-14z" fill="#ffcc69" stroke="#0a3842" stroke-width="3"/>
+  <path d="M408 78h28" stroke="#0a3842" stroke-width="4"/>
+  <path d="M419 116h6v14h-6z" fill="#0a3842"/>
+  <path d="M287 38q8-2 13 5 3-8 13-10m-8 22q6-1 10 3 2-5 9-6" stroke="#0a3842" stroke-width="3" stroke-linecap="round"/>
+</svg>
